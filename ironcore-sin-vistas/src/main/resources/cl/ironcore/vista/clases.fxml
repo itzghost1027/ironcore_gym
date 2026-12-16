@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="540.0" prefWidth="940.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.ironcore.controlador.ClasesController">
+   <top>
+      <VBox prefHeight="49.0" prefWidth="940.0" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="Clases e inscripciones" />
+            <Label text="Selecciona una clase" />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <HBox prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <VBox prefHeight="340.0" prefWidth="300.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Clases" />
+                  <TableView fx:id="tablaClases" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colClase" minWidth="-Infinity" prefWidth="120.0" text="Clase" />
+                      <TableColumn fx:id="colHorario" prefWidth="120.0" text="Horario" />
+                        <TableColumn fx:id="colEntrenador" prefWidth="120.0" text="Entrenador" />
+                        <TableColumn fx:id="colCupos" prefWidth="110.0" text="Cupos" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+            <VBox prefHeight="340.0" prefWidth="300.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Socios inscritos" />
+                  <TableView fx:id="tablaInscritos" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colInsRut" prefWidth="156.0" text="RUT" />
+                      <TableColumn fx:id="colInsNombre" prefWidth="156.0" text="Socio" />
+                        <TableColumn fx:id="colInsPlan" prefWidth="156.0" text="Plan" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+   <bottom>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="8.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+               <children>
+                  <Label text="Socio" />
+                  <ComboBox fx:id="cmbSocios" prefWidth="150.0" />
+                  <Button mnemonicParsing="false" onAction="#onInscribir" text="Inscribir en la clase" />
+                  <Button mnemonicParsing="false" onAction="#onRetirar" text="Retirar seleccionado" />
+                  <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#onCerrar" text="Cerrar" />
+               </children>
+            </HBox>
+            <Label fx:id="lblMensaje" wrapText="true" />
+         </children>
+      </VBox>
+   </bottom>
+</BorderPane>
